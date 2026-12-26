@@ -2717,7 +2717,7 @@ public class NestedFactoryBlockEntity extends GeneratingKineticBlockEntity imple
         }
 
         int portId = portIds[faceIndex];
-        if (!canAcceptInput(portId, false)) {
+        if (!hasRoomPort(portId) || !hasRoomInputConsumer(portId, false)) {
             return false;
         }
         FactoryTransit.PortResourceChannel resourceChannel = portChannel(portId);

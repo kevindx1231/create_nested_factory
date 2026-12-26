@@ -4,7 +4,7 @@
 
 > Build real factories inside persistent Pocket rooms, connect them through Create logistics, and turn verified production lines into nestable black-box factories.
 
-当前正式版 / Latest stable release: **v1.5.23 · Minecraft 1.20.1**
+当前正式版 / Latest stable release: **v1.5.24 · Minecraft 1.20.1**
 
 源码分支 / Source branches: [mc1.20.1](https://github.com/kevindx1231/create_nested_factory/tree/mc1.20.1) · [mc1.21.1](https://github.com/kevindx1231/create_nested_factory/tree/mc1.21.1)
 
@@ -16,25 +16,20 @@ Create Nested Factory 是面向 Minecraft 1.20.1、Forge/NeoForge 和 Create 的
 
 ### 运行要求
 
-| 项目 | v1.5.23 支持版本 |
+| 项目 | v1.5.24 支持版本 |
 |---|---|
 | Minecraft | 1.20.1 |
 | Java | 17 |
 | 加载器 | 专用服务器验证：Forge 47.3.0 / NeoForge 47.1.106；元数据允许 47.1.33–47.x，其他版本未穷举验证 |
 | Create | `>= 6.0.8` 且 `< 6.1.0`；开发版本为 6.0.8-291 |
 
-客户端和专用服务器应安装相同版本的本模组及必需依赖。1.5.23 放置修复阶段已完成双加载器基础依赖专用服务器测试；本次最终产物通过完整构建和 22 组 JVM 回归，客户端 GUI 与思索播放效果仍需手动验收。详见[放置修复验证](docs/nested-factory-placement-fix-validation-1.20.1.md)和[思索验收说明](docs/ponder-1.20.1.md)。
+客户端和专用服务器应安装相同版本的本模组及必需依赖。详见[放置修复验证](docs/nested-factory-placement-fix-validation-1.20.1.md)和[思索验收说明](docs/ponder-1.20.1.md)。
 
-### v1.5.23 更新要点
+### v1.5.24 更新要点
 
-- 新增五类组件的八段 Ponder 思索教程，涵盖工厂进入与返回、物流、黑盒与搬迁、多层嵌套、端口、扩展接口、应力及通道；包含十个结构资源和中英文各 89 条翻译。
-- 同层后放工厂可作为无空间蓝图工厂使用；深度上限下一层允许放置多个终端蓝图工厂，不额外分配 Pocket 房间或占用入口。
-- 修复旧绑定工厂受限放回、再次搬运和恢复原房间的生命周期，以及 Forge 提前触发 `onLoad` 导致临时身份抢占入口的问题。
-- 同层受限工厂保留旧空间绑定并冻结旧房间；蓝图生产继续使用真实投入、物品/流体托管和应力合同，取消蓝图不会启动旧房间。
-- 统一玩家、创造模式、扳手、GUI/指令、爆炸及 Create 机械钻头/移动破坏器的内部子工厂保护，修正重复掉落和客户端护目镜提示。
-- 完整构建及 22 组 JVM 回归通过。放置修复阶段已通过 Forge 47.3.0 / NeoForge 47.1.106 基础依赖专用服务器测试；加入 Ponder 后本次复核构建与 JVM 回归，客户端 GUI、思索画面和完整性能模组组合尚未重新验收。
+Create 打包机现在可以向工厂主体和扩展接口连续投递满包或混合物品包裹。普通物品输入仍保留 64 个额度。
 
-完整更新日志见 [v1.5.23 release notes](docs/releases/mc1.20.1-v1.5.23.md)。
+[完整更新日志](docs/releases/mc1.20.1-v1.5.24.md)
 
 ### 工厂指令
 
@@ -51,7 +46,7 @@ Create Nested Factory 是面向 Minecraft 1.20.1、Forge/NeoForge 和 Create 的
 
 复制品关联原空间，原工厂仍放置时不能重复放置；恢复时采用最新保存状态。删除会拒绝存在任何后代、玩家或正在进行房间任务的空间。详见[指令说明](docs/cnf-commands.md)。
 
-### v1.5.23 完整功能
+### v1.5.24 完整功能
 
 #### Pocket 工厂与嵌套空间
 
@@ -161,7 +156,7 @@ Create Nested Factory 是面向 Minecraft 1.20.1、Forge/NeoForge 和 Create 的
 - 潜行右键另一座兼容工厂应用蓝图，包括同层受限工厂和终端蓝图工厂；不能应用到蓝图来源本身，也不能覆盖尚未取消的现有蓝图。
 - 蓝图模式不加载真实 Pocket 产线，直接按经过验证的合同运行；取消蓝图时按所有权规则结算或清理模拟状态。
 - 终端蓝图工厂专门用于在最大房间深度之外继续封装生产。
-- v1.5.23 使用当前计划/蓝图格式；缺少所有权、来源或应力证明的旧格式不会猜测迁移，必须重新学习并重新复制蓝图。
+- v1.5.24 使用当前计划/蓝图格式；缺少所有权、来源或应力证明的旧格式不会猜测迁移，必须重新学习并重新复制蓝图。
 
 #### 工厂通道
 
@@ -193,7 +188,7 @@ Create Nested Factory 是面向 Minecraft 1.20.1、Forge/NeoForge 和 Create 的
 
 ### 可选兼容
 
-| 模组组合 | v1.5.23 支持内容 |
+| 模组组合 | v1.5.24 支持内容 |
 |---|---|
 | 不安装可选模组 | 完整基础 Pocket、端口、应力、学习、黑盒、蓝图、冻结和通道功能 |
 | Mekanism 10.4.16–10.4.x | 工厂面与扩展接口的 Chemical 和 Heat capability；Heat 双向，Chemical 遵守端口方向 |
@@ -238,7 +233,7 @@ Create Nested Factory 是面向 Minecraft 1.20.1、Forge/NeoForge 和 Create 的
 
 1. 安装 Minecraft 1.20.1、Java 17，以及 Forge 47.3.0 或 NeoForge 47.1.106。
 2. 安装 Create 6.0.8–6.0.x。
-3. 从 [Releases](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.20.1-v1.5.23) 下载 `create_nested_factory-1.20.1-1.5.23.jar`。
+3. 从 [Releases](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.20.1-v1.5.24) 下载 `create_nested_factory-1.20.1-1.5.24.jar`。
 4. 把 JAR 放入客户端和服务器的 `mods` 目录；不要同时保留本模组的其他版本。
 5. 如需兼容功能，再安装上表中的可选模组。
 
@@ -281,7 +276,7 @@ Linux/macOS：
 ./gradlew check build --stacktrace
 ```
 
-正式 JAR 输出到 `build/libs/create_nested_factory-1.20.1-1.5.23.jar`。`build` 包含 22 组 JVM 回归检查（含 Ponder 场景、结构与翻译检查），覆盖命令、通道、安全返回、冻结、房间生命周期、会话恢复、维度资源、NBT/能力/网络移植、蓝图、内部端口重连、Mekanism 四类化学品与热量、配方反序列化，以及 Pipez 端点适配。
+正式 JAR 输出到 `build/libs/create_nested_factory-1.20.1-1.5.24.jar`。`build` 包含 22 组 JVM 回归检查（含 Ponder 场景、结构与翻译检查），覆盖命令、通道、安全返回、冻结、房间生命周期、会话恢复、维度资源、NBT/能力/网络移植、蓝图、内部端口重连、Mekanism 四类化学品与热量、配方反序列化，以及 Pipez 端点适配。
 
 ### 问题反馈
 
@@ -311,25 +306,20 @@ Create Nested Factory is an automation mod for Minecraft 1.20.1, Forge/NeoForge,
 
 ### Requirements
 
-| Component | Supported by v1.5.23 |
+| Component | Supported by v1.5.24 |
 |---|---|
 | Minecraft | 1.20.1 |
 | Java | 17 |
 | Loader | Dedicated-server tested: Forge 47.3.0 / NeoForge 47.1.106; metadata accepts 47.1.33–47.x. Other versions are not exhaustively tested |
 | Create | `>= 6.0.8` and `< 6.1.0`; development version 6.0.8-291 |
 
-Clients and dedicated servers should install the same version of this mod and all required dependencies. The 1.5.23 placement-fix stage passed base-dependency dedicated-server tests on both loaders. The final artifact passes the full build and 22 JVM regression groups; client GUI and Ponder playback still need manual acceptance. See the [placement validation](docs/nested-factory-placement-fix-validation-1.20.1.md) and [Ponder acceptance guide](docs/ponder-1.20.1.md).
+Clients and dedicated servers should install the same version of this mod and all required dependencies. See the [placement validation](docs/nested-factory-placement-fix-validation-1.20.1.md) and [Ponder acceptance guide](docs/ponder-1.20.1.md).
 
-### What's new in v1.5.23
+### What's new in v1.5.24
 
-- Adds eight Ponder scenes for five components, covering factory entry/return, logistics, black-box operation and relocation, nesting, ports, extensions, stress, and passages; includes ten structures and 89 translations per language in English and Simplified Chinese.
-- Later siblings can serve as roomless blueprint factories. Multiple terminal blueprint factories are allowed one layer beyond the room depth limit without allocating Pocket rooms or taking an entrance.
-- Fixes restricted replacement, repeated relocation, and original-room recovery of bound factories, including Forge calling `onLoad` before item NBT is installed.
-- Restricted factories retain their old room binding and keep that room frozen. Blueprint production uses real inputs, item/fluid escrow, and stress contracts; cancelling the blueprint does not restart the old room.
-- Unifies child-factory removal protection across players, creative mode, wrenches, GUI/commands, explosions, and Create drills/moving breakers; fixes duplicate drops and client goggle status.
-- Full build and 22 JVM regression groups passed. The placement-fix stage passed base-dependency dedicated-server tests on Forge 47.3.0 / NeoForge 47.1.106. This publication rechecks the build/JVM suite after adding Ponder; client GUI, Ponder visuals, and the full performance-mod matrix remain unverified for this artifact.
+Create Packagers can now deliver consecutive full or mixed packages to factories and extension interfaces. Ordinary item inputs retain their 64-item limit.
 
-See the [v1.5.23 release notes](docs/releases/mc1.20.1-v1.5.23.md).
+[Full release notes](docs/releases/mc1.20.1-v1.5.24.md)
 
 ### Factory commands
 
@@ -346,7 +336,7 @@ The directory persists with the world and queries do not load room chunks. Exist
 
 Copies reference the same room, cannot be placed while the original remains placed, and restore the latest saved state. Deletion rejects rooms with any descendants, players, or active room tasks. See the [command reference](docs/cnf-commands.md).
 
-### Complete v1.5.23 feature set
+### Complete v1.5.24 feature set
 
 #### Pocket factories and nested spaces
 
@@ -456,7 +446,7 @@ Copies reference the same room, cannot be placed while the original remains plac
 - Sneak-right-click another compatible factory, including restricted siblings and terminal blueprint factories, to apply a blueprint. It cannot be applied to its source or overwrite an existing blueprint that has not been cancelled.
 - Blueprint mode runs the verified contract without loading the physical Pocket line. Cancelling it settles or clears simulated state according to ownership rules.
 - Terminal blueprint-only factories allow one additional encapsulation layer beyond the maximum room depth.
-- v1.5.23 uses the current plan and blueprint format. Older formats without ownership, source, or stress evidence are not guessed or migrated; relearn and recopy them.
+- v1.5.24 uses the current plan and blueprint format. Older formats without ownership, source, or stress evidence are not guessed or migrated; relearn and recopy them.
 
 #### Factory Passages
 
@@ -488,7 +478,7 @@ Copies reference the same room, cannot be placed while the original remains plac
 
 ### Optional compatibility
 
-| Mod combination | v1.5.23 integration |
+| Mod combination | v1.5.24 integration |
 |---|---|
 | No optional mods | Complete base Pocket, port, stress, learning, black-box, blueprint, freeze, and passage features |
 | Mekanism 10.4.16–10.4.x | Chemical and Heat capabilities on factory faces and extension interfaces; Heat is bidirectional and Chemical follows port direction |
@@ -533,7 +523,7 @@ Data-pack recipes cover ordinary crafting, mixing, splashing, and Create sequenc
 
 1. Install Minecraft 1.20.1, Java 17, and either Forge 47.3.0 or NeoForge 47.1.106.
 2. Install Create 6.0.8–6.0.x.
-3. Download `create_nested_factory-1.20.1-1.5.23.jar` from [Releases](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.20.1-v1.5.23).
+3. Download `create_nested_factory-1.20.1-1.5.24.jar` from [Releases](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.20.1-v1.5.24).
 4. Put the JAR in the `mods` directory on both client and server. Do not keep another version of Create Nested Factory in the same instance.
 5. Install any optional mods required for the integrations listed above.
 
@@ -576,7 +566,7 @@ Linux/macOS:
 ./gradlew check build --stacktrace
 ```
 
-The release JAR is written to `build/libs/create_nested_factory-1.20.1-1.5.23.jar`. `build` includes 22 JVM regression groups (including Ponder scenes, structures, and translations) covering commands, passages, safe return, freeze/lifecycle rules, exploration recovery, dimension resources, NBT/capability/network backporting, blueprints, room-port reconnection, Mekanism chemicals/heat, recipe deserialization, and Pipez endpoint adaptation.
+The release JAR is written to `build/libs/create_nested_factory-1.20.1-1.5.24.jar`. `build` includes 22 JVM regression groups (including Ponder scenes, structures, and translations) covering commands, passages, safe return, freeze/lifecycle rules, exploration recovery, dimension resources, NBT/capability/network backporting, blueprints, room-port reconnection, Mekanism chemicals/heat, recipe deserialization, and Pipez endpoint adaptation.
 
 ### Reporting issues
 
