@@ -2,6 +2,14 @@
 
 本项目从 v1.5.0 起在 GitHub Releases 发布正式构建。
 
+## v1.5.24 — 2026-12-26
+
+- 修复了 Create 打包机向嵌套工厂拆包时，物品总数超过 64 的包裹卡在黄铜漏斗的问题。混装包裹也可以整包接收。
+- 即使上一包的物品尚未取完，打包机也能继续拆包。普通漏斗和管道直接输入散装物品时仍受原有额度限制。
+
+- Fixed a jam at brass funnels feeding Create Packagers into a Nested Factory. The factory now accepts whole packages containing more than 64 items, including mixed items.
+- A Packager can deliver the next package while items from the previous one are still waiting at the port. The existing limit for loose items inserted by funnels and pipes still applies.
+
 ## v1.5.23 — 2026-10-26
 
 ### 嵌套放置与空间保护

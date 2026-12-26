@@ -2706,7 +2706,8 @@ public class NestedFactoryBlockEntity extends GeneratingKineticBlockEntity imple
         }
 
         int portId = portIds[faceIndex];
-        if (!canAcceptInput(portId, false)) {
+        // Check the route even when a previous package has exhausted ordinary input credits.
+        if (!hasRoomPort(portId) || !hasRoomInputConsumer(portId, false)) {
             return false;
         }
         FactoryTransit.PortResourceChannel resourceChannel = portChannel(portId);

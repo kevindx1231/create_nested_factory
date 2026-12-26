@@ -4,11 +4,11 @@
 
 > Build real factories inside persistent Pocket rooms, connect them through Create logistics, and turn verified production lines into nestable black-box factories.
 
-当前正式版 / Latest stable release: **v1.5.23 — Minecraft 1.21.1**
+当前正式版 / Latest stable release: **v1.5.24 — Minecraft 1.21.1**
 
-本次新增同层受限蓝图工厂，完善嵌套入口、搬运与空间绑定保护，修复绑定物品丢失或被磁铁收取后空间被清理的问题，并恢复内置 Ponder 教程。完整日志见 [v1.5.23 更新日志](docs/releases/v1.5.23.md)。
+修复了含有超过 64 个物品的包裹在工厂入口卡住的问题。详见 [v1.5.24 更新日志](docs/releases/v1.5.24.md)。
 
-This update adds blueprint-only sibling factories, improves nested entry and relocation safeguards, preserves rooms when bound items are lost or collected by magnets, and restores built-in Ponder tutorials. See the [v1.5.23 release notes](docs/releases/v1.5.23.md).
+Fixed a jam at factory inputs when a package contained more than 64 items. See the [v1.5.24 release notes](docs/releases/v1.5.24.md).
 
 <a id="简体中文"></a>
 
@@ -18,7 +18,7 @@ Create Nested Factory 是面向 Minecraft 1.21.1、NeoForge 和 Create 的自动
 
 ### 运行要求
 
-| 项目 | v1.5.23 支持版本 |
+| 项目 | v1.5.24 支持版本 |
 |---|---|
 | Minecraft | 1.21.1 |
 | Java | 21 |
@@ -27,15 +27,12 @@ Create Nested Factory 是面向 Minecraft 1.21.1、NeoForge 和 Create 的自动
 
 客户端和专用服务器应安装相同版本的本模组及必需依赖。
 
-### v1.5.23 更新要点
+### v1.5.24 更新要点
 
-- 同一父空间中首个工厂取得下一层入口，之后仍可放置仅运行应用蓝图的工厂；拆除入口工厂会释放资格，已放置的其他工厂不自动接替。
-- 带绑定工厂在入口被占用时仍可放回原父空间，其旧空间保持冻结，绑定不会丢失；入口空缺后拆下重放可恢复原空间。
-- 普通挖掘、潜行扳手拆卸和 GUI 销毁共用子工厂、玩家及房间变更保护；扳手拆卸保留绑定，护目镜正确显示入口限制。
-- 工厂物品丢失、损毁、消失或被磁铁收取不再清理原空间；使用 GUI 销毁或 `/cnf delete <id>` 才会显式清理。
-- 恢复工厂、普通端口、应力端口、扩展接口和工厂通道的内置 Ponder 教程，共 8 个教学章节，包含中英文字幕。
+- 修复了 Create 打包机向嵌套工厂拆包时，物品总数超过 64 的包裹卡在黄铜漏斗的问题。混装包裹也可以整包接收。
+- 即使上一包的物品尚未取完，打包机也能继续拆包。普通漏斗和管道直接输入散装物品时仍受原有额度限制。
 
-详细日志见 [v1.5.23 更新日志](docs/releases/v1.5.23.md)。
+详细日志见 [v1.5.24 更新日志](docs/releases/v1.5.24.md)。
 
 ### v1.5.22 历史更新要点
 
@@ -185,7 +182,7 @@ Create Nested Factory 是面向 Minecraft 1.21.1、NeoForge 和 Create 的自动
 - 潜行右键另一座兼容工厂应用蓝图；不能应用到蓝图来源本身，也不能覆盖尚未取消的现有蓝图。
 - 蓝图模式不加载真实 Pocket 产线，直接按经过验证的合同运行；取消蓝图时按所有权规则结算或清理模拟状态。
 - 终端蓝图工厂专门用于在最大房间深度之外继续封装生产。
-- v1.5.23 使用 v9 计划/蓝图格式；缺少所有权、来源或应力证明的旧格式不会猜测迁移，必须重新学习并重新复制蓝图。
+- v1.5.24 使用 v9 计划/蓝图格式；缺少所有权、来源或应力证明的旧格式不会猜测迁移，必须重新学习并重新复制蓝图。
 
 #### 工厂通道
 
@@ -224,7 +221,7 @@ Create Nested Factory 是面向 Minecraft 1.21.1、NeoForge 和 Create 的自动
 
 ### 可选兼容
 
-| 模组组合 | v1.5.23 支持内容 |
+| 模组组合 | v1.5.24 支持内容 |
 |---|---|
 | 不安装可选模组 | 完整基础 Pocket、端口、应力、学习、黑盒、蓝图、冻结和通道功能 |
 | Mekanism 10.7+ | 工厂面与扩展接口的 Chemical 和 Heat capability；Heat 双向，Chemical 遵守端口方向 |
@@ -271,7 +268,7 @@ Create Nested Factory 是面向 Minecraft 1.21.1、NeoForge 和 Create 的自动
 
 1. 安装 Minecraft 1.21.1、Java 21 和 NeoForge 21.1.x。
 2. 安装 Create 6.0.9–6.0.x。
-3. 从 [v1.5.23 Release](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.21.1-v1.5.23) 下载 `create_nested_factory-1.21.1-1.5.23.jar`。
+3. 从 [v1.5.24 Release](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.21.1-v1.5.24) 下载 `create_nested_factory-1.21.1-1.5.24.jar`。
 4. 把 JAR 放入客户端和服务器的 `mods` 目录；不要同时保留本模组的其他版本。
 5. 如需兼容功能，再安装上表中的可选模组。
 
@@ -310,7 +307,7 @@ Linux/macOS：
 ./gradlew check build --stacktrace
 ```
 
-正式 JAR 输出到 `build/libs/create_nested_factory-1.21.1-1.5.23.jar`。`check` 会运行工厂指令、嵌套放置与绑定恢复、蓝图物品/流体生产、物品移除后空间保留、通道交互与移动空间、防重入、冻结索引、服务器隔离、学习控制器、房间几何、生命周期转换、会话恢复、蓝图资本、移动返回变换和发布修复回归任务。
+正式 JAR 输出到 `build/libs/create_nested_factory-1.21.1-1.5.24.jar`。`check` 会运行工厂指令、嵌套放置与绑定恢复、蓝图物品/流体生产、物品移除后空间保留、通道交互与移动空间、防重入、冻结索引、服务器隔离、学习控制器、房间几何、生命周期转换、会话恢复、蓝图资本、移动返回变换和发布修复回归任务。
 
 冻结模组兼容集成测试另行运行 `./scripts/test-freeze-compat.ps1`，覆盖基础、Lithium、Observable 和共存四种组合，测试资源不进入发布 JAR。详见[测试记录与重跑方式](docs/releases/v1.5.22-freeze-compat.md)。
 
@@ -342,7 +339,7 @@ Create Nested Factory is an automation mod for Minecraft 1.21.1, NeoForge, and C
 
 ### Requirements
 
-| Component | Supported by v1.5.23 |
+| Component | Supported by v1.5.24 |
 |---|---|
 | Minecraft | 1.21.1 |
 | Java | 21 |
@@ -351,15 +348,12 @@ Create Nested Factory is an automation mod for Minecraft 1.21.1, NeoForge, and C
 
 Clients and dedicated servers should install the same version of this mod and all required dependencies.
 
-### What's new in v1.5.23
+### What's new in v1.5.24
 
-- The first factory placed in a parent room receives the next-level entry. Additional factories can run applied blueprints without creating rooms. Removing the entry holder frees eligibility; existing siblings do not automatically take over.
-- Bound factories can be replaced in their original parent while entry is occupied. Their original room stays frozen and bound; replacing them again after entry becomes vacant restores that room.
-- Normal breaking, sneak-wrench removal, and GUI destruction share child-factory, player, and room-task safeguards. Wrench removal preserves bindings, and goggles correctly identify restricted factories.
-- Losing, destroying, despawning, or magnet-collecting a factory item no longer clears its room. Room cleanup requires explicit GUI destruction or `/cnf delete <id>`.
-- Restores 8 built-in Ponder chapters for factories, ports, stress ports, extension interfaces, and passages, with Chinese and English captions.
+- Fixed a jam at brass funnels feeding Create Packagers into a Nested Factory. The factory now accepts whole packages containing more than 64 items, including mixed items.
+- A Packager can deliver the next package while items from the previous one are still waiting at the port. The existing limit for loose items inserted by funnels and pipes still applies.
 
-See the [v1.5.23 release notes](docs/releases/v1.5.23.md).
+See the [v1.5.24 release notes](docs/releases/v1.5.24.md).
 
 ### Earlier highlights: v1.5.22
 
@@ -509,7 +503,7 @@ Copies reference the same room, cannot be placed while the original remains plac
 - Sneak-right-click another compatible factory to apply it. A blueprint cannot target its source factory or overwrite an existing blueprint until that mode is cancelled.
 - Blueprint mode runs the verified contract without loading the physical Pocket line. Cancelling it settles or clears simulated state according to ownership rules.
 - Terminal blueprint-only factories allow one additional encapsulation layer beyond the maximum room depth.
-- v1.5.23 uses the v9 plan and blueprint format. Older formats without ownership, source, or stress evidence are not guessed or migrated; relearn and recopy them.
+- v1.5.24 uses the v9 plan and blueprint format. Older formats without ownership, source, or stress evidence are not guessed or migrated; relearn and recopy them.
 
 #### Factory Passages
 
@@ -548,7 +542,7 @@ Copies reference the same room, cannot be placed while the original remains plac
 
 ### Optional compatibility
 
-| Mod combination | v1.5.23 integration |
+| Mod combination | v1.5.24 integration |
 |---|---|
 | No optional mods | Complete base Pocket, port, stress, learning, black-box, blueprint, freeze, and passage features |
 | Mekanism 10.7+ | Chemical and Heat capabilities on factory faces and extension interfaces; Heat is bidirectional and Chemical follows port direction |
@@ -595,7 +589,7 @@ Data-pack recipes cover ordinary crafting, mixing, splashing, and Create sequenc
 
 1. Install Minecraft 1.21.1, Java 21, and NeoForge 21.1.x.
 2. Install Create 6.0.9–6.0.x.
-3. Download `create_nested_factory-1.21.1-1.5.23.jar` from the [v1.5.23 Release](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.21.1-v1.5.23).
+3. Download `create_nested_factory-1.21.1-1.5.24.jar` from the [v1.5.24 Release](https://github.com/kevindx1231/create_nested_factory/releases/tag/mc1.21.1-v1.5.24).
 4. Put the JAR in the `mods` directory on both client and server. Do not keep another version of Create Nested Factory in the same instance.
 5. Install any optional mods required for the integrations listed above.
 
@@ -634,7 +628,7 @@ Linux/macOS:
 ./gradlew check build --stacktrace
 ```
 
-The release JAR is written to `build/libs/create_nested_factory-1.21.1-1.5.23.jar`. `check` runs factory-command, nested-placement and binding-recovery, blueprint item/fluid production, room retention after item removal, passage-interaction and moving-space, re-entry, freeze-index, server-isolation, learning-controller, room-geometry, lifecycle-transition, session-recovery, blueprint-capital, moving-return-transform, and release-fix regression tasks.
+The release JAR is written to `build/libs/create_nested_factory-1.21.1-1.5.24.jar`. `check` runs factory-command, nested-placement and binding-recovery, blueprint item/fluid production, room retention after item removal, passage-interaction and moving-space, re-entry, freeze-index, server-isolation, learning-controller, room-geometry, lifecycle-transition, session-recovery, blueprint-capital, moving-return-transform, and release-fix regression tasks.
 
 Run `./scripts/test-freeze-compat.ps1` separately for the base, Lithium, Observable, and combined integration tests. Their resources stay outside the release JAR. See the [test report and rerun instructions](docs/releases/v1.5.22-freeze-compat.md).
 

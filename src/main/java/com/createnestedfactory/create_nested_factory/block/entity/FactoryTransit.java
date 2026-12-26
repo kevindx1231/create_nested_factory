@@ -388,20 +388,20 @@ public final class FactoryTransit {
 
         public boolean canAcceptInputItemBatch(List<ItemStack> stacks) {
             long total = totalItemCount(stacks);
-            return total > 0 && total <= inputItemCredits && inputItems.canInsertAll(stacks);
+            // Create hands off a whole package, independent of ordinary item input credits.
+            return total > 0 && inputItems.canInsertAll(stacks);
         }
 
         public boolean insertInputItemBatch(List<ItemStack> stacks) {
             if (!canAcceptInputItemBatch(stacks)) {
                 return false;
             }
-            long total = totalItemCount(stacks);
             for (ItemStack stack : stacks) {
                 if (!stack.isEmpty()) {
                     inputItems.insert(stack, false);
                 }
             }
-            consumeInputItems((int) total);
+            inputItemCredits = Math.max(0L, INITIAL_ITEM_PRIME_CREDITS - inputItems.totalCount());
             return true;
         }
 
